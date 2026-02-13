@@ -4,6 +4,7 @@ using API.Middlewares;
 using ExternalServiceCommunication;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using System.Reflection;
 using System.Text.Json;
@@ -23,6 +24,7 @@ builder.Services.AddCustomLogConfiguration(builder.Configuration);
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddExternalServices(builder.Configuration);
 builder.Services.AddCustomLogConfiguration(builder.Configuration);
+builder.Services.AddOpenApi();
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
@@ -34,14 +36,20 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSwaggerGen(c =>
-{
-    c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, $"{Assembly.GetExecutingAssembly().GetName().Name}.xml"));
-    c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
     {
-        Title = $"ExternalCommunicationExample - {builder.Environment.EnvironmentName}",
-    });
-});
-
+        c.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, $"{Assembly.GetExecutingAssembly().GetName().Name}.xml"));
+        c.SwaggerDoc("v1", new Microsoft.OpenApi.OpenApiInfo
+        {
+            Version = "v1",
+            Title = "API",
+            Description = "An ASP.NET Core Web API for managing products and orders.",
+            Contact = new Microsoft.OpenApi.OpenApiContact
+            {
+                Name = "",
+                Email = ""
+            }
+        });
+    } );
 var app = builder.Build();
 app.HttpRequestPipeline();
 app.UseHttpLogging();
@@ -51,6 +59,10 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+}
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
 }
 app.UseHttpsRedirection();
 app.UseAuthorization();
