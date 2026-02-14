@@ -1,5 +1,7 @@
 ﻿# External Communication using HttpClient ⚡
 
+[![es](https://img.shields.io/badge/lang-es-red)](https://github.com/MarceloDanielToledo/ExternalCommunicationExample/blob/main/README.es.md)
+
 When working with external services or within a microservices architecture, effective communication through HTTP calls is paramount. This README guides you through the usage of the C# `HttpClient` class, starting with common mistakes and leading to best practices, including resilient patterns, logging improvements, and the use of `IHttpClientFactory` along with Polly.
 
 ## Common Mistakes in HttpClient Usage
@@ -185,22 +187,9 @@ services.AddHttpClient($"{HttpConstants.ClientName}", client =>
 ```
 
 
-## Conclusions
-
-In conclusion, proyect emphasizes the importance of adopting best practices when working with `HttpClient` in a .NET environment. Key takeaways include:
-
-- Proper lifecycle management of `HttpClient` instances for optimal performance.
-- Effective use of `IHttpClientFactory` for centralized configuration and improved maintainability.
-- Customization of HTTP communication logs for enhanced visibility and troubleshooting.
-- Implementation of resilience patterns, such as retry policies using Polly, to ensure robustness in the face of network uncertainties.
-
-By following these guidelines, developers can build more reliable and resilient systems when communicating with external services or within a microservices architecture. These practices contribute to the overall stability and performance of the application in diverse and dynamic network environments.
-
 ## Bibliography and Information
 
 - [HttpClient](https://learn.microsoft.com/es-es/dotnet/api/system.net.http.httpclient?view=net-8.0)
 - [IHttpClientFactory](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests)
 - [HttpMessageHandler](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpmessagehandler?view=net-8.0)
 - [Polly](https://www.pollydocs.org/)
-
-Consider giving a star ⭐, forking the repository, and staying tuned for updates!
